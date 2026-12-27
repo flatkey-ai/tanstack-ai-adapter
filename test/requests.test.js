@@ -154,6 +154,17 @@ test('a file that is refused stops the order', async (t) => {
   assert.deepEqual(flatkey.orders, [])
 })
 
+test('the log holds the reason of an error, but no key', async (t) => {
+  const flatkey = await startFlatkey(t, () => refusal(403, 'This model is not allowed'))
+  const lines = []
+  const note = (...line) => lines.push(line)
+  const logger = { debug: note, info: note, warn: note, error: note }
+  await assert.rejects(order(flatkey.config, { debug: { logger } }))
+  const log = inspect(lines, { depth: null })
+  assert.match(log, /createVideoJob failed.*This model is not allowed.*code: '403'/s)
+  assert.doesNotMatch(log, /sk-example/)
+})
+
 test('an aborted call ends at once with the reason of the caller', async (t) => {
   const stop = new AbortController()
   const reason = new Error('The visitor left')

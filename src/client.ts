@@ -29,6 +29,15 @@ export class FlatkeyError extends Error {
   }
 }
 
+/** What a log gets of an error: its text and status, never the request with the key. */
+export function forLog(error: unknown): { message: string; code?: string } {
+  const { message, status } = (error ?? {}) as Partial<FlatkeyError>
+  return {
+    message: message || String(error),
+    ...(status !== undefined && { code: String(status) }),
+  }
+}
+
 const CONSOLE_URL = 'https://console.flatkey.ai'
 
 const CHECK_FIRST = `The order may have been accepted all the same. Look for the result at ${CONSOLE_URL}/usage-logs/task before you order again.`

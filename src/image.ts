@@ -1,10 +1,9 @@
 import { resolveMediaPrompt } from '@tanstack/ai'
 import type { GeneratedImage, ImageGenerationOptions, ImageGenerationResult } from '@tanstack/ai'
 import { BaseImageAdapter } from '@tanstack/ai/adapters'
-import { toRunErrorPayload } from '@tanstack/ai/adapter-internals'
 import { base64ToUint8Array } from '@tanstack/ai-utils'
 
-import { FlatkeyClient, FlatkeyError } from './client.js'
+import { FlatkeyClient, FlatkeyError, forLog } from './client.js'
 import type { FlatkeyConfig } from './client.js'
 import { mimeTypeOfFile, toMedia } from './media.js'
 import type { Media } from './media.js'
@@ -91,7 +90,7 @@ export class FlatkeyImageAdapter<TModel extends string> extends BaseImageAdapter
     const { model, name } = this
     const failed = (error: unknown) =>
       logger.errors(`${name}.generateImages failed`, {
-        error: toRunErrorPayload(error, `${name}.generateImages failed`),
+        error: forLog(error),
         source: `${name}.generateImages`,
       })
     try {

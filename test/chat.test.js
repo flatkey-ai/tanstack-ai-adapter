@@ -90,3 +90,16 @@ test('a tool result goes back together with the thinking', async (t) => {
   assert.equal(assistant.tool_calls[0].id, 'call_1')
   assert.deepEqual(JSON.parse(tool.content), { city: 'Rio', degrees: 31 })
 })
+
+test('a wrapper around fetch sees the request', async (t) => {
+  const flatkey = await startFlatkey(t, () => streamed({ content: 'Sunny' }))
+  const seen = []
+  const { text } = await ask(flatkey, 'glm-5.4', {
+    wrapFetch: (next) => (input, init) => {
+      seen.push(new URL(input.url ?? input).pathname)
+      return next(input, init)
+    },
+  })
+  assert.equal(text, 'Sunny')
+  assert.deepEqual(seen, ['/v1/chat/completions'])
+})

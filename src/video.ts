@@ -10,9 +10,8 @@ import type {
 } from '@tanstack/ai'
 import { BaseVideoAdapter } from '@tanstack/ai/adapters'
 import type { DurationOptions } from '@tanstack/ai/adapters'
-import { toRunErrorPayload } from '@tanstack/ai/adapter-internals'
 
-import { FlatkeyClient, FlatkeyError, reasonOf } from './client.js'
+import { FlatkeyClient, FlatkeyError, forLog, reasonOf } from './client.js'
 import type { FlatkeyConfig } from './client.js'
 import { toMedia } from './media.js'
 import { checkedResolution, FLATKEY_VIDEO_MODELS, limitsOf, splitSize } from './models.js'
@@ -138,7 +137,7 @@ export class FlatkeyVideoAdapter<TModel extends string> extends BaseVideoAdapter
       return { jobId: answer.id, model }
     } catch (error) {
       logger.errors(`${name}.createVideoJob failed`, {
-        error: toRunErrorPayload(error, `${name}.createVideoJob failed`),
+        error: forLog(error),
         source: `${name}.createVideoJob`,
       })
       throw error
