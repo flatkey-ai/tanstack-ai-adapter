@@ -1,0 +1,80 @@
+{
+  "name": "@flatkey-ai/tanstack-ai-adapter",
+  "version": "0.1.0",
+  "description": "Flatkey adapter for TanStack AI: chat, image and video models with one API key",
+  "type": "module",
+  "license": "MIT",
+  "author": "Flatkey <support@flatkey.ai>",
+  "homepage": "https://github.com/flatkey-ai/tanstack-ai-adapter#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flatkey-ai/tanstack-ai-adapter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/flatkey-ai/tanstack-ai-adapter/issues"
+  },
+  "keywords": [
+    "tanstack",
+    "tanstack-ai",
+    "ai",
+    "ai-sdk",
+    "adapter",
+    "llm",
+    "chat",
+    "image-generation",
+    "video-generation",
+    "deepseek",
+    "seedance",
+    "seedream",
+    "kling",
+    "wan",
+    "typescript"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./byok": {
+      "types": "./dist/byok.d.ts",
+      "import": "./dist/byok.js"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check:types": "tsc",
+    "check:format": "prettier --check .",
+    "test": "node --test test/*.test.js",
+    "prepack": "npm run build"
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "printWidth": 100
+  },
+  "peerDependencies": {
+    "@tanstack/ai": "^1.16.0"
+  },
+  "dependencies": {
+    "@tanstack/ai-openai": "^1.5.0",
+    "@tanstack/ai-utils": "^1.2.0"
+  },
+  "devDependencies": {
+    "@tanstack/ai": "^1.16.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.9.3"
+  }
+}

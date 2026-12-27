@@ -1,0 +1,29 @@
+name: Publish to npm
+
+# Start it by hand on main after the version in package.json was raised. npm knows this workflow as
+# the package's trusted publisher, so it needs no token, and npm adds a provenance statement.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: github.repository == 'flatkey-ai/tanstack-ai-adapter' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci --ignore-scripts
+      - run: npm run check:format
+      - run: npm run check:types
+      - run: npm run build
+      - run: npm test
+      - run: npm publish
