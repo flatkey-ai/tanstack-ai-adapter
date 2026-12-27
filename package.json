@@ -58,7 +58,7 @@
     "check:types": "tsc",
     "check:format": "prettier --check .",
     "test": "node --test test/*.test.js",
-    "prepack": "npm run build"
+    "prepare": "npm run build"
   },
   "prettier": {
     "semi": false,
