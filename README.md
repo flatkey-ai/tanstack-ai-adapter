@@ -1,10 +1,10 @@
 # @flatkey-ai/tanstack-ai-adapter
 
-[Flatkey](https://flatkey.ai/?utm_source=tanstack&utm_medium=plugin&utm_campaign=own_tanstack) adapter for [TanStack AI](https://tanstack.com/ai). One API key runs chat, image and video models:
+[Flatkey](https://flatkey.ai/?utm_source=tanstack&utm_medium=plugin&utm_campaign=own_tanstack) adapter for [TanStack AI](https://tanstack.com/ai). Flatkey is an AI infrastructure platform with one API key for image, video and chat models:
 
-- **Chat:** DeepSeek, Gemini, GLM, Kimi, MiniMax, Qwen
-- **Images:** Seedream, Gemini, Nano Banana
+- **Images:** Nano Banana 3, Gemini, Seedream
 - **Videos:** Seedance, Kling, Wan, HappyWan, MiniMax H3, Magi
+- **Chat:** Gemini, DeepSeek, Qwen, Kimi, GLM, MiniMax
 
 Flatkey makes this package and sells the API it connects to.
 
