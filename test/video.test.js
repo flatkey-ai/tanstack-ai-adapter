@@ -174,6 +174,7 @@ test('an order without an ID is a refusal', async (t) => {
 
 test('a stream waits for the video and returns its address', async (t) => {
   const states = [
+    { status: 'unknown', progress: 0 },
     { status: 'queued', progress: 0 },
     { status: 'in_progress', progress: 40 },
     { status: 'completed', progress: 100 },
@@ -193,6 +194,7 @@ test('a stream waits for the video and returns its address', async (t) => {
   assert.deepEqual(
     valuesOf('video:status').map(({ status, progress }) => [status, progress]),
     [
+      ['pending', 0],
       ['pending', 0],
       ['processing', 40],
       ['completed', 100],

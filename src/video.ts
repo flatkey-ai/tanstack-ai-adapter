@@ -59,6 +59,8 @@ const IMAGE_ROLES: Record<string, Role> = {
 }
 
 const STATUSES: Record<string, VideoStatusResult['status']> = {
+  // What a new order answers for about half a minute.
+  unknown: 'pending',
   queued: 'pending',
   in_progress: 'processing',
   completed: 'completed',
