@@ -149,6 +149,7 @@ test('what a model can not do is refused before anything is sent', async (t) => 
     ['seedance-2.0', { duration: 16 }, /4 to 15 whole seconds, not 16\. .*snapDuration/],
     ['seedance-2.0', { duration: 4.5 }, /whole seconds, not 4.5/],
     ['magi-2', { size: '720p' }, 'magi-2 has no resolution 720p. Use 1080p.'],
+    ['kling-4.0-flash', { size: '1080p' }, /has no resolution 1080p\. Use 720p/],
     ['wan3.0-video', { prompt: [start, image('b')] }, /starts from one image/],
     ['wan3.0-video', { prompt: [start, end, end] }, /starts from one image/],
     ['wan3.0-video', { prompt: [end] }, /starts from one image/],

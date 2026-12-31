@@ -33,6 +33,8 @@ generateVideo({ adapter: flatkeyVideo('seedance-2.0'), threadId, prompt: clip, s
 generateVideo({ adapter: flatkeyVideo('kling-4.0'), threadId, prompt, size: '1080p', duration: 9 })
 // @ts-expect-error Kling takes no clip.
 generateVideo({ adapter: flatkeyVideo('kling-4.0'), threadId, prompt: clip })
+// @ts-expect-error Kling 4.0 Flash makes 720p only.
+generateVideo({ adapter: flatkeyVideo('kling-4.0-flash'), threadId, prompt, size: '1080p' })
 // @ts-expect-error Kling takes no shape.
 generateVideo({ adapter: flatkeyVideo('kling-4.0'), threadId, prompt, size: '16:9_1080p' })
 

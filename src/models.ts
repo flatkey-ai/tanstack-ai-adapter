@@ -93,7 +93,7 @@ export const FLATKEY_VIDEO_MODELS = {
   happywan: HAPPYWAN,
   'happywan-prime': HAPPYWAN,
   'kling-4.0': KLING_4,
-  'kling-4.0-flash': KLING_4,
+  'kling-4.0-flash': { ...KLING_4, resolutions: ['720p'] },
   'kling-4.5-preview': {
     ...KLING_4,
     resolutions: ['480p', '1080p'],
